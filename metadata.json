@@ -1,0 +1,6 @@
+{
+  "name": "MEN'S WEAR",
+  "description": "Premium men's streetwear and fashion e-commerce storefront with color-variant galleries, cart, checkout, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

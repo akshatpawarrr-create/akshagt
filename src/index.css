@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #111111;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Color-variant studio photography tonal shifts for default seeded colorways
+   when dedicated alternate photography is not yet uploaded by admin. */
+.variant-filter-none {
+  filter: none;
+}
+.variant-filter-charcoal {
+  filter: brightness(1.06) contrast(0.96) saturate(0.85);
+}
+.variant-filter-stone {
+  filter: brightness(1.22) contrast(0.88) sepia(0.14) saturate(0.5);
+}
+.variant-filter-olive {
+  filter: brightness(1.04) contrast(0.98) sepia(0.28) hue-rotate(36deg) saturate(0.75);
+}
+.variant-filter-bone {
+  filter: brightness(1.42) contrast(0.8) saturate(0.22);
+}
+.variant-filter-sand {
+  filter: brightness(1.18) contrast(0.86) sepia(0.32) saturate(0.65);
+}
+.variant-filter-slate {
+  filter: brightness(1.08) contrast(0.95) hue-rotate(175deg) saturate(0.35);
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drawer-in,
+  .animate-fade-in {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
